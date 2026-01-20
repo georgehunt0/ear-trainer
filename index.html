@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guitar Ear Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Guitar Ear Trainer</h1>
+      <div class="controls-top">
+        <div class="control-group">
+          <label>Choices</label>
+          <select id="choicesCount">
+            <option value="3">3</option>
+            <option value="6" selected>6</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Difficulty</label>
+          <select id="difficulty">
+            <option value="single">Single string</option>
+            <option value="multi" selected>Multiple strings</option>
+            <option value="full">Full fretboard</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label>Include sharps/flats</label>
+          <input type="checkbox" id="includeAccidentals" checked />
+        </div>
+        <div class="control-group">
+          <label>Octave aware</label>
+          <input type="checkbox" id="octaveAware" />
+        </div>
+      </div>
+    </header>
+
+    <section class="panel settings">
+      <h2>Range & Strings</h2>
+      <div class="row">
+        <div class="control-group">
+          <label>Strings (click to toggle)</label>
+          <div id="stringSelectors" class="strings">
+            <!-- created by JS -->
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Fret range</label>
+          <div class="inline">
+            <input type="number" id="fretMin" min="0" max="24" value="0" />
+            <span>to</span>
+            <input type="number" id="fretMax" min="0" max="24" value="12" />
+          </div>
+        </div>
+        <div class="control-group">
+          <label>Timed mode</label>
+          <div class="inline">
+            <input type="checkbox" id="timedMode" />
+            <input type="number" id="timedSeconds" min="10" value="60" title="Round length in seconds" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel trainer">
+      <div class="play-area">
+        <button id="playNoteBtn" class="big">Play Note ▶</button>
+        <div id="feedback" class="feedback muted">Press Play to start</div>
+      </div>
+
+      <div class="choices" id="choicesContainer">
+        <!-- buttons created by JS -->
+      </div>
+
+      <div class="status">
+        <div>Score: <span id="score">0</span></div>
+        <div>Accuracy: <span id="accuracy">0%</span></div>
+        <div>Streak: <span id="streak">0</span></div>
+        <div>Round: <span id="roundInfo">0 / 0</span></div>
+        <div>Time left: <span id="timeLeft">--</span></div>
+      </div>
+
+      <div class="buttons-row">
+        <button id="nextBtn">Next</button>
+        <button id="resetBtn">Reset Stats</button>
+        <button id="toggleSoundBtn">Mute</button>
+      </div>
+    </section>
+
+    <section class="panel progress">
+      <h2>Progress</h2>
+      <div id="progressList">
+        <!-- per-difficulty stats inserted by JS -->
+      </div>
+    </section>
+
+    <footer>
+      <small>Uses Web Audio API • Settings saved locally</small>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
